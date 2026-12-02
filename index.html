@@ -1,0 +1,575 @@
+ <!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tug'ilgan kuning bilan, sevgilim Marjona! ❤️</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Great Vibes, Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'heartbeat': 'heartbeat 1.5s ease-in-out infinite',
+                        'flicker': 'flicker 0.8s infinite alternate',
+                        'twinkle': 'twinkle 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-15px) rotate(2deg)' },
+                        },
+                        heartbeat: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '15%': { transform: 'scale(1.18)' },
+                            '30%': { transform: 'scale(1)' },
+                            '45%': { transform: 'scale(1.12)' },
+                        },
+                        flicker: {
+                            '0%': { transform: 'scale(1) rotate(-2deg)', opacity: '0.9' },
+                            '100%': { transform: 'scale(1.1) rotate(2deg)', opacity: '1' },
+                        },
+                        twinkle: {
+                            '0%, 100%': { opacity: '0.2', transform: 'scale(0.8)' },
+                            '50%': { opacity: '0.9', transform: 'scale(1.2)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: radial-gradient(circle at top center, #3b0d22 0%, #1f0714 45%, #12040b 100%);
+            color: #fff1f2;
+            overflow-x: hidden;
+        }
+
+        .romantic-glass {
+            background: rgba(255, 228, 230, 0.06);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(253, 164, 175, 0.22);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        .text-rose-gold {
+            background: linear-gradient(to right, #fda4af, #fde68a, #fb7185, #fde68a, #fda4af);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shine 4.5s linear infinite;
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+.floating-heart {
+            position: fixed;
+            bottom: -60px;
+            color: rgba(251, 113, 133, 0.35);
+            text-shadow: 0 0 12px rgba(244, 63, 94, 0.5);
+            z-index: 0;
+            pointer-events: none;
+            animation: riseHeart linear infinite;
+        }
+
+        @keyframes riseHeart {
+            0% {
+                transform: translateY(0) translateX(0) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.6;
+            }
+            85% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-115vh) translateX(25px) scale(1.15);
+                opacity: 0;
+            }
+        }
+
+        .sparkle-dot {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background-color: #fde68a;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #fde047;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .flame {
+            background: radial-gradient(circle at 50% 80%, #fff 10%, #fde047 45%, #fb7185 85%, transparent 100%);
+            border-radius: 50% 50% 20% 20%;
+            box-shadow: 0 0 14px #facc15, 0 0 28px #f43f5e;
+            transition: all 0.4s ease;
+        }
+
+        .flame.blown-out {
+            opacity: 0;
+            transform: scale(0) translateY(-12px);
+        }
+
+        .smoke {
+            opacity: 0;
+        }
+        .smoke.active {
+            animation: smokeRise 2s ease-out forwards;
+        }
+
+        @keyframes smokeRise {
+            0% { opacity: 0.85; transform: translateY(0) scale(0.8); }
+            100% { opacity: 0; transform: translateY(-35px) scale(1.8); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-rose-500 selection:text-white relative min-h-screen">
+
+    <div id="ambient-container" aria-hidden="true"></div>
+
+    <header class="fixed top-4 left-0 right-0 z-40 px-4">
+        <div class="max-w-4xl mx-auto romantic-glass rounded-full px-4 py-2.5 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-full bg-gradient-to-tr from-rose-600 to-amber-400 flex items-center justify-center text-white shadow-md shadow-rose-500/30">
+                    <i class="fa-solid fa-heart text-xs animate-heartbeat"></i>
+                </span>
+                <span class="font-serif font-semibold text-rose-100 tracking-wide text-sm sm:text-base">Marjonam uchun ✨</span>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="fireRomanticConfetti()" class="px-3 py-1.5 rounded-full bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 text-rose-200 text-xs sm:text-sm font-medium transition flex items-center gap-1.5 active:scale-95">
+                    <span>💖</span>
+                    <span class="hidden sm:inline">Mehr yuborish</span>
+                </button>
+
+                <button id="musicBtn" onclick="toggleBirthdayMusic()" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-rose-600/30 transition flex items-center gap-2 active:scale-95">
+                    <i id="musicIcon" class="fa-solid fa-music"></i>
+                    <span id="musicText">Musiqani yoqish</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 pt-28 pb-20 px-4 sm:px-6 max-w-5xl mx-auto space-y-24 sm:space-y-32">
+        <!-- 1. Romantic Hero Section -->
+        <section class="text-center pt-4 sm:pt-10 space-y-6">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-b from-rose-500/20 to-amber-500/10 border border-rose-400/30 shadow-[0_0_40px_rgba(244,63,94,0.35)] mb-2">
+                <i class="fa-solid fa-heart text-4xl text-rose-400 animate-heartbeat drop-shadow-[0_0_12px_rgba(251,113,133,0.8)]"></i>
+            </div>
+<div class="block">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-rose-500/15 border border-rose-400/25 text-amber-200 text-xs sm:text-sm font-medium tracking-wide">
+                    ✨ Hayotimning eng yorqin yulduzi tug'ilgan kun ✨
+                </span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold leading-tight text-white">
+                Tug'ilgan kuning bilan,<br>
+                <span class="text-rose-gold italic block mt-2">sevgilim Marjona!</span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-rose-100/85 text-base sm:text-lg leading-relaxed px-2 font-normal">
+                Sen hayotimga kirib kelgan kundan beri har bir kunim nurga, qalbim esa cheksiz baxtga to'ldi. 
+                Bugun sening kuning, go'zalim — yuzingdan tabassum hech qachon arimasin!
+            </p>
+
+            <div class="pt-4 flex flex-wrap items-center justify-center gap-4">
+                <button onclick="openLoveLetterModal()" class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-rose-600 via-pink-600 to-amber-500 text-white font-semibold shadow-xl shadow-rose-600/30 hover:shadow-rose-500/40 hover:-translate-y-0.5 transition flex items-center gap-2.5">
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                    <span>Senga atalgan maktub 💌</span>
+                </button>
+                <a href="#cake-section" class="px-7 py-3.5 rounded-2xl romantic-glass hover:bg-white/10 text-rose-100 font-semibold transition flex items-center gap-2 hover:-translate-y-0.5">
+                    <i class="fa-solid fa-cake-candles text-amber-300"></i>
+                    <span>Tilak tilash va tort</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. Interactive Romantic Cake Section -->
+        <section id="cake-section" class="scroll-mt-24">
+            <div class="romantic-glass rounded-3xl p-6 sm:p-12 text-center max-w-3xl mx-auto relative overflow-hidden">
+                <div class="absolute top-5 left-7 text-amber-300/70 text-xl animate-pulse">✦</div>
+                <div class="absolute bottom-6 right-8 text-rose-400/70 text-2xl animate-pulse">✦</div>
+
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white mb-2">
+                    Eng shirin orzuingni niyat qil, jonim 🎂
+                </h2>
+                <p id="cakeInstruction" class="text-rose-200/80 text-sm sm:text-base mb-10">
+                    Ko'zlaringni yumib, eng ezgu tilagingni o'yla va shamlarni pufla!
+                </p>
+
+                <!-- Custom Romantic Cake -->
+                <div class="relative w-64 h-56 mx-auto my-4 flex flex-col items-center justify-end select-none">
+                    <div class="flex items-end justify-center gap-6 mb-[-4px] z-20">
+                        <div class="flex flex-col items-center">
+                            <div class="smoke text-xs text-rose-200 mb-1">✨</div>
+                            <div class="flame w-3.5 h-5 animate-flicker mb-0.5"></div>
+                            <div class="w-2.5 h-10 rounded-t-sm bg-gradient-to-b from-amber-200 to-amber-500"></div>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="smoke text-xs text-rose-200 mb-1">✨</div>
+                            <div class="flame w-4 h-6 animate-flicker mb-0.5"></div>
+                            <div class="w-3 h-12 rounded-t-sm bg-gradient-to-b from-rose-300 to-rose-600"></div>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="smoke text-xs text-rose-200 mb-1">✨</div>
+                            <div class="flame w-3.5 h-5 animate-flicker mb-0.5"></div>
+                            <div class="w-2.5 h-10 rounded-t-sm bg-gradient-to-b from-amber-200 to-amber-500"></div>
+                        </div>
+                    </div>
+ <div class="w-40 h-14 bg-gradient-to-r from-rose-200 via-pink-100 to-rose-200 rounded-t-2xl relative shadow-inner border-b-4 border-rose-400 z-10 flex items-center justify-center">
+                        <div class="absolute -top-1 inset-x-0 flex justify-around">
+                            <span class="w-5 h-4 bg-white rounded-full shadow-sm"></span>
+                            <span class="w-6 h-5 bg-white rounded-full shadow-sm"></span>
+                            <span class="w-5 h-4 bg-white rounded-full shadow-sm"></span>
+                            <span class="w-6 h-5 bg-white rounded-full shadow-sm"></span>
+                            <span class="w-5 h-4 bg-white rounded-full shadow-sm"></span>
+                        </div>
+                        <span class="font-serif italic text-rose-700 font-bold text-sm mt-2">Marjonam ❤️</span>
+                    </div>
+
+                    <div class="w-56 h-16 bg-gradient-to-r from-rose-500 via-pink-500 to-rose-500 rounded-t-xl relative shadow-lg flex items-center justify-around px-4">
+                        <span class="text-amber-200 text-xs">♥️</span>
+                        <span class="text-white text-sm">✦</span>
+                        <span class="text-amber-200 text-xs">♥️</span>
+                        <span class="text-white text-sm">✦</span>
+                        <span class="text-amber-200 text-xs">♥️</span>
+                    </div>
+
+                    <div class="w-64 h-3.5 bg-gradient-to-r from-amber-300 via-amber-100 to-amber-300 rounded-full shadow-xl"></div>
+                </div>
+
+                <div class="mt-8">
+                    <button id="blowCandlesBtn" onclick="blowOutCandles()" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 hover:opacity-95 text-white font-bold shadow-lg shadow-rose-500/30 transition transform active:scale-95 flex items-center gap-2 mx-auto">
+                        <span>🌬</span>
+                        <span>Tilak tilab, shamlarni pufla</span>
+                    </button>
+
+                    <div id="wishGrantedBanner" class="hidden mt-6 p-5 rounded-2xl bg-rose-500/15 border border-rose-400/30 text-rose-100">
+                        <p class="font-serif text-lg sm:text-xl font-bold text-amber-200">
+                            ❤️ Barcha orzularing ijobat bo'lsin, sevgilim! Men har doim yoningdaman! ❤️
+                        </p>
+                        <button onclick="relightCandles()" class="mt-2.5 text-xs text-rose-300 underline hover:text-white">
+                            Shamlarni qayta yoqish
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Compliment Cards -->
+        <section class="space-y-8">
+            <div class="text-center space-y-2">
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Sening eng go'zal jihatlaring ✨</h2>
+                <p class="text-rose-200/75 text-sm sm:text-base">Nega aynan sen mening butun dunyomsan...</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="romantic-glass rounded-3xl p-6 hover:-translate-y-2 hover:border-rose-400/50 transition duration-300 group">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-500/20 border border-rose-400/30 text-rose-300 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-face-smile-beam"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-amber-200 mb-2">Sehrli Tabassuming</h3>
+                    <p class="text-rose-100/80 text-sm leading-relaxed">
+                        Sening tabassuming — mening eng katta baxtim. Birgina kulging butun charchoqlarimni unutishga yetadi.
+                    </p>
+                </div>
+ <div class="romantic-glass rounded-3xl p-6 hover:-translate-y-2 hover:border-rose-400/50 transition duration-300 group">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/30 text-amber-300 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-sun"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-amber-200 mb-2">Yorqin Nuring</h3>
+                    <p class="text-rose-100/80 text-sm leading-relaxed">
+                        Har bir kunim sen bilan yanada yorqin va mazmunli. Sen borsanki, hayotim go'zal ertakka aylangan.
+                    </p>
+                </div>
+
+                <div class="romantic-glass rounded-3xl p-6 hover:-translate-y-2 hover:border-rose-400/50 transition duration-300 group">
+                    <div class="w-12 h-12 rounded-2xl bg-pink-500/20 border border-pink-400/30 text-pink-300 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-amber-200 mb-2">Beg'ubor Qalbing</h3>
+                    <p class="text-rose-100/80 text-sm leading-relaxed">
+                        Qalbing go'zalligi va mehring hech qachon so'nmasin. Sening pokiza yuragingni hammadan ko'p qadrlayman.
+                    </p>
+                </div>
+
+                <div class="romantic-glass rounded-3xl p-6 hover:-translate-y-2 hover:border-rose-400/50 transition duration-300 group">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-500/20 border border-purple-400/30 text-purple-300 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-infinity"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-amber-200 mb-2">Abadiy Hamrohlik</h3>
+                    <p class="text-rose-100/80 text-sm leading-relaxed">
+                        Hayotning har bir lahzasida qo'lingdan mahkam tutib, seni baxtli qilish mening eng oliy niyatim.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Love Letter Envelope Section -->
+        <section class="max-w-2xl mx-auto">
+            <div onclick="openLoveLetterModal()" class="romantic-glass rounded-3xl p-8 sm:p-10 text-center cursor-pointer group hover:border-amber-300/50 transition duration-300 relative overflow-hidden">
+                <div class="w-20 h-20 rounded-3xl bg-gradient-to-tr from-rose-600 to-amber-400 flex items-center justify-center text-white text-4xl mx-auto mb-5 shadow-xl shadow-rose-600/30 animate-float group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                </div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-2">
+                    Senga atalgan maxsus maktub 💌
+                </h3>
+                <p class="text-rose-200/80 text-sm sm:text-base mb-6 max-w-md mx-auto">
+                    Yuragim tubidagi eng samimiy so'zlarimni shu maktubga joyladim. Uni ochib o'qi, sevgilim...
+                </p>
+                <span class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 text-white font-semibold text-sm shadow-lg group-hover:shadow-rose-500/40 transition">
+                    <span>Maktubni ochish</span>
+                    <i class="fa-solid fa-heart text-xs"></i>
+                </span>
+            </div>
+        </section>
+    </main>
+
+    <footer class="relative z-10 text-center pb-12 px-4 text-rose-200/60 text-xs sm:text-sm space-y-1">
+        <p>Cheksiz sevgi va eng ezgu tilaklar bilan — <span class="font-serif font-semibold text-amber-200">Marjonam</span> uchun maxsus tayyorlandi ❤️</p>
+    </footer>
+[02/12/2026 23:08] 𝙖𝙨𝙖𝙙𝙪𝙡𝙡𝙖𝙮¹𝙬__: <!-- Love Letter Modal -->
+    <div id="loveLetterModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+        <div class="bg-gradient-to-b from-[#2b0918] to-[#1a050e] rounded-3xl max-w-lg w-full p-6 sm:p-9 text-center relative shadow-2xl border border-rose-400/40 transform transition-all max-h-[90vh] overflow-y-auto">
+            <button onclick="closeLoveLetterModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-rose-500/20 hover:bg-rose-500/40 text-rose-200 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-rose-600 to-amber-400 text-white text-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-rose-500/30">
+                <i class="fa-solid fa-heart animate-heartbeat"></i>
+            </div>
+
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-amber-200 mb-4">
+                Mening aziz Marjonam!
+            </h3>
+
+            <div class="p-5 rounded-2xl bg-white/5 border border-rose-400/20 text-rose-100 text-sm sm:text-base leading-relaxed space-y-3.5 text-left font-normal">
+                <p>
+                    Bugun dunyodagi eng go'zal, eng mehribon va qalbimning yagona malikasi tug'ilgan kun! 
+                </p>
+                <p>
+                    Hayotimda sen borliging uchun har kuni shukur qilaman. Sening birgina tabassuming menga kuch beradi, ovozing esa qalbimga xotirjamlik olib kiradi.
+                </p>
+                <p>
+                    Senga dunyodagi eng cheksiz baxtni, mustahkam sog'likni va barcha shirin orzularing ro'yobini tilayman. Qanday kun bo'lmasin, quvonchda ham, har bir qadamingda ham men doimo yoningda bo'lishga va'da beraman!
+                </p>
+                <p class="font-serif italic text-amber-200 text-center pt-2 text-base sm:text-lg">
+                    "Tug'ilgan kuning muborak bo'lsin, sevgilim! Seni judayam yaxshi ko'raman! ❤️"
+                </p>
+            </div>
+
+            <button onclick="closeLoveLetterModal()" class="mt-6 w-full py-3.5 rounded-xl bg-gradient-to-r from-rose-600 via-pink-600 to-amber-500 text-white font-semibold shadow-lg hover:opacity-95 transition">
+                Men ham seni yaxshi ko'raman 💖
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function createAmbientAtmosphere() {
+            const container = document.getElementById('ambient-container');
+            const heartSymbols = ['♥️', '❤️', '💕', '💖'];
+            
+            for (let i = 0; i < 16; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                
+                const size = Math.floor(Math.random() * 16) + 14;
+                const left = Math.floor(Math.random() * 96);
+                const duration = Math.floor(Math.random() * 10) + 12;
+                const delay = Math.floor(Math.random() * 14);
+
+                heart.style.fontSize = size + 'px';
+                heart.style.left = left + '%';
+                heart.style.animationDuration = duration + 's';
+                heart.style.animationDelay = delay + 's';
+
+                container.appendChild(heart);
+            }
+
+            for (let i = 0; i < 25; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'sparkle-dot animate-twinkle';
+                dot.style.left = Math.random() * 100 + '%';
+                dot.style.top = Math.random() * 100 + '%';
+                dot.style.animationDelay = (Math.random() * 3) + 's';
+                container.appendChild(dot);
+            }
+        }
+ function fireRomanticConfetti() {
+            confetti({
+                particleCount: 80,
+                spread: 75,
+                origin: { y: 0.6 },
+                colors: ['#f43f5e', '#fb7185', '#fde047', '#f59e0b', '#fda4af']
+            });
+        }
+
+        function fireRomanticBurst() {
+            const duration = 2600;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#f43f5e', '#fde047', '#ec4899']
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#f43f5e', '#fde047', '#ec4899']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        let candlesLit = true;
+
+        function blowOutCandles() {
+            if (!candlesLit) return;
+            candlesLit = false;
+
+            document.querySelectorAll('.flame').forEach(f => f.classList.add('blown-out'));
+            document.querySelectorAll('.smoke').forEach(s => s.classList.add('active'));
+
+            document.getElementById('blowCandlesBtn').classList.add('hidden');
+            document.getElementById('wishGrantedBanner').classList.remove('hidden');
+            document.getElementById('cakeInstruction').textContent = "Shamlar o'chirildi! Tilaging albatta amalga oshadi, jonim!";
+
+            fireRomanticBurst();
+        }
+
+        function relightCandles() {
+            candlesLit = true;
+            document.querySelectorAll('.flame').forEach(f => f.classList.remove('blown-out'));
+            document.querySelectorAll('.smoke').forEach(s => s.classList.remove('active'));
+
+            document.getElementById('blowCandlesBtn').classList.remove('hidden');
+            document.getElementById('wishGrantedBanner').classList.add('hidden');
+            document.getElementById('cakeInstruction').textContent = "Ko'zlaringni yumib, eng ezgu tilagingni o'yla va shamlarni pufla!";
+        }
+
+        function openLoveLetterModal() {
+            const modal = document.getElementById('loveLetterModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            fireRomanticConfetti();
+        }
+
+        function closeLoveLetterModal() {
+            const modal = document.getElementById('loveLetterModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        let audioCtx = null;
+        let isPlaying = false;
+        let melodyTimeout = null;
+
+        const birthdayMelody = [
+            { f: 261.63, d: 0.38 }, { f: 261.63, d: 0.38 }, { f: 293.66, d: 0.75 }, { f: 261.63, d: 0.75 }, { f: 349.23, d: 0.75 }, { f: 329.63, d: 1.3 },
+            { f: 261.63, d: 0.38 }, { f: 261.63, d: 0.38 }, { f: 293.66, d: 0.75 }, { f: 261.63, d: 0.75 }, { f: 392.00, d: 0.75 }, { f: 349.23, d: 1.3 },
+            { f: 261.63, d: 0.38 }, { f: 261.63, d: 0.38 }, { f: 523.25, d: 0.75 }, { f: 440.00, d: 0.75 }, { f: 349.23, d: 0.75 }, { f: 329.63, d: 0.75 }, { f: 293.66, d: 1.3 },
+            { f: 466.16, d: 0.38 }, { f: 466.16, d: 0.38 }, { f: 440.00, d: 0.75 }, { f: 349.23, d: 0.75 }, { f: 392.00, d: 0.75 }, { f: 349.23, d: 1.5 }
+        ];
+
+        function playMusicBoxNote(freq, startTime, duration) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, startTime);
+
+            gain.gain.setValueAtTime(0.001, startTime);
+            gain.gain.exponentialRampToValueAtTime(0.2, startTime + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration * 1.15);
+ osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(startTime);
+            osc.stop(startTime + duration * 1.2);
+        }
+
+        function scheduleMelodyLoop() {
+            if (!isPlaying) return;
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            let currentTime = audioCtx.currentTime + 0.1;
+            let totalDuration = 0;
+
+            birthdayMelody.forEach(note => {
+                playMusicBoxNote(note.f, currentTime, note.d);
+                currentTime += note.d;
+                totalDuration += note.d;
+            });
+
+            melodyTimeout = setTimeout(() => {
+                if (isPlaying) scheduleMelodyLoop();
+            }, totalDuration * 1000 + 700);
+        }
+
+        function toggleBirthdayMusic() {
+            const btnText = document.getElementById('musicText');
+            const btnIcon = document.getElementById('musicIcon');
+
+            if (!isPlaying) {
+                isPlaying = true;
+                btnText.textContent = "Musiqani o'chirish";
+                btnIcon.className = "fa-solid fa-volume-high animate-pulse";
+                scheduleMelodyLoop();
+            } else {
+                isPlaying = false;
+                btnText.textContent = "Musiqani yoqish";
+                btnIcon.className = "fa-solid fa-music";
+                clearTimeout(melodyTimeout);
+                if (audioCtx) {
+                    audioCtx.suspend();
+                }
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            createAmbientAtmosphere();
+            setTimeout(fireRomanticConfetti, 600);
+        });
+    </script>
+</body>
+</html>
